@@ -76,42 +76,39 @@ const timerH = document.getElementById("timerH");
 const timerM = document.getElementById("timerM");
 const timerS = document.getElementById("timerS");
 let isTimerActive = false;
-let timerLoop
+let timerLoopHandler;
 timerStartButton.addEventListener("click", () => {
-	if (!isTimerActive) {
-		isTimerActive = !isTimerActive;
-		timerInput.forEach((currentTimerInput) => {
-			currentTimerInput.disabled = !currentTimerInput.disabled;
+	let timerSNumber = Number(timerS.value);
+	if (isTimerActive === false) {
+		//
+		isTimerActive = !isTimerActive
+		//makes so the user cant mess with the input during the countdown
+		timerInput.forEach((cti) => {
+			cti.disabled = !cti.disabled;
 		});
-		//handles the countdown
-		let timerSValue = Number(timerS.value);
-		if (timerS.value === "00" || timerS.value === "") {
-			timerS.value = "";
-			timerStopper();
-			return;
-		}
-		timerLoop = setInterval(() => {
-			timerSValue--;
-			if (timerSValue < 10) {
-				timerS.value = "0" + timerSValue;
-			} else {
-				timerS.value = timerSValue;
-			}
-			if (timerS.value === "00") {
-				timerStopper();
-				return
-			} 
-		},1000);
+		//
 		timerStartButton.innerText = "STOP"
+		//
+		timerLoopHandler = setInterval(() => {
+			//
+			if ( timerSNumber === 0) {
+				timerS.value = String(timerSNumber).padStart(2,"0");
+				isTimerActive = !isTimerActive
+				timerStopper();
+				return;
+			}
+			timerSNumber--;
+			timerS.value = String(timerSNumber).padStart(2,"0");
+		},1000);
 	} else {
 		timerStopper();
+		isTimerActive = !isTimerActive
+		timerStartButton.innerText = "START"
 	}
 });
 function timerStopper() {
-	isTimerActive = !isTimerActive;
-	clearInterval(timerLoop);
-	timerS.value = ""
-	//input handler
+	clearInterval(timerLoopHandler)
+	//handles input activation/deactivation
 	timerInput.forEach((currentTimerInput) => {
 		currentTimerInput.disabled = !currentTimerInput.disabled;
 	});
