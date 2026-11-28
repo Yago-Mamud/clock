@@ -51,8 +51,10 @@ const loop = setInterval( function() {
 
 //TIMER HANDLER
 const timerInput = document.querySelectorAll(".timerInput");
+const ti2 = document.querySelectorAll(".ti2");
 //prevents wrong inputs by the user
-timerInput.forEach((current) => {
+//obs: ti2 is only there so the user can input 99 hours instead of only 59
+ti2.forEach((current) => {
 	current.addEventListener("focus", () => {
 		current.select();
 	})
@@ -78,9 +80,10 @@ const timerS = document.getElementById("timerS");
 let isTimerActive = false;
 let timerLoopHandler;
 timerStartButton.addEventListener("click", () => {
-	//Integers of each number
+	//Integers of each input
 	let timerSNumber = Number(timerS.value);
 	let timerMNumber = Number(timerM.value);
+	let timerHNumber = Number(timerH.value);
 	if (isTimerActive === false) {
 		//
 		isTimerActive = !isTimerActive
@@ -92,9 +95,21 @@ timerStartButton.addEventListener("click", () => {
 		timerStartButton.innerText = "STOP"
 		//
 		timerLoopHandler = setInterval(() => {
-			//
+			//Seconds handler
 			if (timerSNumber === 0) {
-				if (timerMNumber != 0) {
+				//Minutes handler
+				if (timerMNumber === 0) {
+					//Hours handler
+					if (timerHNumber != 0) {
+						timerHNumber--;
+						timerMNumber = 59;
+						timerSNumber = 59;
+						timerH.value = String(timerHNumber).padStart(2,"0");
+						timerM.value = String(timerMNumber).padStart(2,"0");
+						timerS.value = String(timerSNumber).padStart(2,"0");
+						return;
+					}
+				} else {
 					timerMNumber--;
 					timerSNumber = 59;
 					timerM.value = String(timerMNumber).padStart(2,"0");
