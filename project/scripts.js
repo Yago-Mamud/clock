@@ -78,7 +78,9 @@ const timerS = document.getElementById("timerS");
 let isTimerActive = false;
 let timerLoopHandler;
 timerStartButton.addEventListener("click", () => {
+	//Integers of each number
 	let timerSNumber = Number(timerS.value);
+	let timerMNumber = Number(timerM.value);
 	if (isTimerActive === false) {
 		//
 		isTimerActive = !isTimerActive
@@ -91,7 +93,14 @@ timerStartButton.addEventListener("click", () => {
 		//
 		timerLoopHandler = setInterval(() => {
 			//
-			if ( timerSNumber === 0) {
+			if (timerSNumber === 0) {
+				if (timerMNumber != 0) {
+					timerMNumber--;
+					timerSNumber = 59;
+					timerM.value = String(timerMNumber).padStart(2,"0");
+					timerS.value = String(timerSNumber).padStart(2,"0");
+					return;
+				}
 				timerS.value = String(timerSNumber).padStart(2,"0");
 				isTimerActive = !isTimerActive
 				timerStopper();
