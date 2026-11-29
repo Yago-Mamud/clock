@@ -139,3 +139,34 @@ function timerStopper() {
 	//button text handler
 	timerStartButton.innerText = "START"
 }
+//Adds time to the timer
+const timeButtons = document.querySelectorAll(".timerAdd");
+timeButtons.forEach((timeButt) => {
+	timeButt.addEventListener("click", () => {
+		let buttonValue = Number(timeButt.value);
+		//Integers of each input
+		let timerSAdder = Number(timerS.value);
+		let timerMAdder = Number(timerM.value);
+		let timerHAdder = Number(timerH.value);
+		//
+		let secondsToAdd = buttonValue + timerSAdder;
+		//
+		if (secondsToAdd > 59) {
+			//how many minutes fit in the amount of seconds
+			let minutesInSeconds = (secondsToAdd/60);
+			//rounds minutes down
+			timerMAdder = Math.floor(timerMAdder + minutesInSeconds);
+			//seconds that remain 
+			secondsToAdd =+ secondsToAdd % 60;
+		}
+		//same thing, but for hours
+		if (timerMAdder > 59) {
+			let hoursInMinutes = (timerMAdder/60);
+			timerHAdder = Math.floor(timerHAdder + hoursInMinutes);
+			timerMAdder =+ timerMAdder % 60;
+		}
+		timerH.value = String(timerHAdder).padStart(2,"0");
+		timerM.value = String(timerMAdder).padStart(2,"0");
+		timerS.value = String(secondsToAdd).padStart(2,"0");
+	});
+})
