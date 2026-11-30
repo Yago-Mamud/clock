@@ -184,3 +184,33 @@ function alarmHandler() {
 		console.log("Something went wrong:", error)
 	});
 }
+
+//STOPWATCH HANDLER
+//elements
+const swStart = document.getElementById("swStart");
+const swMin = document.getElementById("swMin");
+const swSec = document.getElementById("swSec");
+const swMil = document.getElementById("swMil");
+
+//
+let isStopwatchActive = false;
+let stopwatchLoopHandler;
+let startTime = 0;
+let timePassed = 0; //the time that passed since the activation of the stopwatch
+swStart.addEventListener("click", () => {
+	if (isStopwatchActive === false) {
+		isStopwatchActive = !isStopwatchActive;
+		startTime = Date.now() - timePassed;
+		stopwatchLoopHandler = setInterval(() => {
+			timePassed = Date.now() - startTime;
+			swMin.innerText = String(Math.floor(((timePassed/1000)/60)%60)).padStart(2,"0")
+			swSec.innerText = String(Math.floor((timePassed/1000)%60)).padStart(2,"0")
+			swMil.innerText = String(Math.floor((timePassed%1000))).padStart(3,"0")
+		}, 10);
+		swStart.innerText = "STOP"
+	} else {
+		isStopwatchActive = !isStopwatchActive;
+		clearInterval(stopwatchLoopHandler)
+		swStart.innerText = "START"
+	}
+});

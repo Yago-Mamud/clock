@@ -22,7 +22,7 @@
 		</div>
 		<!-- TIMER -->
 		<div id="timerTab" class="container">
-			<div class="timer">
+			<div class="timer gridbox">
 				<input id="timerH" class="timerInput" type="text" maxlength="2" placeholder="00"></input>
 				<input id="timerM" class="timerInput ti2" type="text" maxlength="2" placeholder="00"></input>
 				<input id="timerS" class="timerInput ti2" type="text" maxlength="2" placeholder="00"></input>
@@ -36,7 +36,12 @@
 		</div>
 		<!-- STOPWATCH -->
 		<div id="stopwatchTab" class="container visible">
-			<h1>stopwatch</h1>
+			<div id="stopwatch" class="gridbox">
+				<h1 id="swMin">00</h1>
+				<h1 id="swSec">00</h1>
+				<h1 id="swMil">000</h1>
+			</div>
+			<button id="swStart">START</button>
 		</div>
 	</main>
 <script src="scripts.js">
