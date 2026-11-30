@@ -191,7 +191,6 @@ const swStart = document.getElementById("swStart");
 const swMin = document.getElementById("swMin");
 const swSec = document.getElementById("swSec");
 const swMil = document.getElementById("swMil");
-
 //
 let isStopwatchActive = false;
 let stopwatchLoopHandler;
@@ -214,3 +213,21 @@ swStart.addEventListener("click", () => {
 		swStart.innerText = "START"
 	}
 });
+//stopwatch reset handler
+const swReset = document.getElementById("swReset");
+swReset.addEventListener("click", () => {
+	if (isStopwatchActive === true) {
+		isStopwatchActive = !isStopwatchActive
+		clearInterval(stopwatchLoopHandler);
+		swStart.innerText = "START"
+	}
+	resetHelper()
+});
+
+function resetHelper() {
+	startTime = 0;
+	timePassed = 0;
+	swMin.innerText = "00"
+	swSec.innerText = "00"
+	swMil.innerText = "000"
+}

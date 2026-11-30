@@ -151,7 +151,7 @@ html {
 		cursor: pointer;
 	}
 	/* stopwatch */
-	#swStart {
+	#swStart, #swReset {
 		font-size: 2rem;
 		padding: 1rem;
 		width: 100%;
@@ -162,6 +162,11 @@ html {
 	}
 	#stopwatch h1 {
 		font-variant-numeric: tabular-nums;
+	}
+	.flexbox {
+		width: 100%;
+		display: flex;
+		gap: 0.5rem;
 	}
 /* MUST BE PLACED LAST ON CSS */
 	.visible {
