@@ -10,8 +10,8 @@
 <body>
 	<header>
 		<h1 class="changeTab" data-target="clockTab">Clock</h1>
-		<h1 class="changeTab active" data-target="timerTab">Timer</h1>
-		<h1 class="changeTab" data-target="stopwatchTab">Stopwatch</h1>
+		<h1 class="changeTab" data-target="timerTab">Timer</h1>
+		<h1 class="changeTab active" data-target="stopwatchTab">Stopwatch</h1>
 	</header>
 	<main> 
 		<!-- CLOCK -->
@@ -21,7 +21,7 @@
 			<h1 id="second"></h1>
 		</div>
 		<!-- TIMER -->
-		<div id="timerTab" class="container visible">
+		<div id="timerTab" class="container">
 			<div class="timer">
 				<input id="timerH" class="timerInput" type="text" maxlength="2" placeholder="00"></input>
 				<input id="timerM" class="timerInput ti2" type="text" maxlength="2" placeholder="00"></input>
@@ -35,7 +35,7 @@
 			<button id="timerStartButton">START</button>
 		</div>
 		<!-- STOPWATCH -->
-		<div id="stopwatchTab" class="container">
+		<div id="stopwatchTab" class="container visible">
 			<h1>stopwatch</h1>
 		</div>
 	</main>

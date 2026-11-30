@@ -119,6 +119,7 @@ timerStartButton.addEventListener("click", () => {
 				timerS.value = String(timerSNumber).padStart(2,"0");
 				isTimerActive = !isTimerActive
 				timerStopper();
+				alarmHandler();
 				return;
 			}
 			timerSNumber--;
@@ -130,6 +131,7 @@ timerStartButton.addEventListener("click", () => {
 		timerStartButton.innerText = "START"
 	}
 });
+//handles forced stopping
 function timerStopper() {
 	clearInterval(timerLoopHandler)
 	//handles input activation/deactivation
@@ -170,3 +172,15 @@ timeButtons.forEach((timeButt) => {
 		timerS.value = String(secondsToAdd).padStart(2,"0");
 	});
 })
+//handles the alarm in the timer 
+const alarmSound = new Audio("sound.mp3");
+function alarmHandler() {
+	alarmSound.play().then(() => {
+		setTimeout(() => {
+			alarmSound.pause();
+			alarmSound.currentTime = 0;
+		}, 3000);
+	}).catch((error) => {
+		console.log("Something went wrong:", error)
+	});
+}
