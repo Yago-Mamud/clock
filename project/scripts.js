@@ -119,7 +119,7 @@ timerStartButton.addEventListener("click", () => {
 				timerS.value = String(timerSNumber).padStart(2,"0");
 				isTimerActive = !isTimerActive
 				timerStopper();
-				alarmHandler();
+				soundHandler();
 				return;
 			}
 			timerSNumber--;
@@ -172,19 +172,6 @@ timeButtons.forEach((timeButt) => {
 		timerS.value = String(secondsToAdd).padStart(2,"0");
 	});
 })
-//handles the alarm in the timer 
-const alarmSound = new Audio("sound.mp3");
-function alarmHandler() {
-	alarmSound.play().then(() => {
-		setTimeout(() => {
-			alarmSound.pause();
-			alarmSound.currentTime = 0;
-		}, 3000);
-	}).catch((error) => {
-		console.log("Something went wrong:", error)
-	});
-}
-
 //STOPWATCH HANDLER
 //elements
 const swStart = document.getElementById("swStart");
@@ -223,11 +210,32 @@ swReset.addEventListener("click", () => {
 	}
 	resetHelper()
 });
-
 function resetHelper() {
 	startTime = 0;
 	timePassed = 0;
 	swMin.innerText = "00"
 	swSec.innerText = "00"
 	swMil.innerText = "000"
+}
+//lap handler
+const lap = document.getElementById("lap");
+const lapContainer = document.getElementById("lapContainer");
+lap.addEventListener("click", () => {
+	const newLap = document.createElement("h1");
+	newLap.textContent = swMin.innerText + ":" + swSec.innerText + ":" + swMil.innerText
+	lapContainer.prepend(newLap);
+	lapContainer.scrollTop = 0;
+})
+
+//SOUNDS
+const alarmSound = new Audio("assets/sounds/sound.mp3");
+function soundHandler() {
+	alarmSound.play().then(() => {
+		setTimeout(() => {
+			alarmSound.pause();
+			alarmSound.currentTime = 0;
+		}, 1500);
+	}).catch((error) => {
+		console.log("Something went wrong:", error)
+	});
 }

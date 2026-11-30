@@ -37,6 +37,9 @@ html {
 		display: flex;
 		flex-direction: column;
 	}
+	h1 {
+		font-variant-numeric: tabular-nums;
+	}
 	/* BUTTONS */
 	button {
 		border: 2px solid #C3C3C3;
@@ -151,7 +154,7 @@ html {
 		cursor: pointer;
 	}
 	/* stopwatch */
-	#swStart, #swReset {
+	#swStart, #swReset, #lap {
 		font-size: 2rem;
 		padding: 1rem;
 		width: 100%;
@@ -167,6 +170,21 @@ html {
 		width: 100%;
 		display: flex;
 		gap: 0.5rem;
+	}
+	#stopwatchTab {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	#lapContainer {
+		display: flex;
+		flex-direction: column;
+		max-height: 19rem;
+		overflow: auto;
+		padding: 1.5rem;
+		gap: 0.5rem;
+	}
+	#lapContainer h1:hover {
+		transform: scale(1.2);
+		box-shadow: 0 0 8px #C3C3C3;
 	}
 /* MUST BE PLACED LAST ON CSS */
 	.visible {
