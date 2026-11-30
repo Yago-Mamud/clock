@@ -9,13 +9,13 @@
 </head>
 <body>
 	<header>
-		<h1 class="changeTab" data-target="clockTab">Clock</h1>
+		<h1 class="changeTab active" data-target="clockTab">Clock</h1>
 		<h1 class="changeTab" data-target="timerTab">Timer</h1>
-		<h1 class="changeTab active" data-target="stopwatchTab">Stopwatch</h1>
+		<h1 class="changeTab" data-target="stopwatchTab">Stopwatch</h1>
 	</header>
 	<main> 
 		<!-- CLOCK -->
-		<div id="clockTab" class="container clock">
+		<div id="clockTab" class="container clock visible">
 			<h1 id="hour"></h1>
 			<h1 id="minute"></h1>
 			<h1 id="second"></h1>
@@ -35,7 +35,7 @@
 			<button id="timerStartButton">START</button>
 		</div>
 		<!-- STOPWATCH -->
-		<div id="stopwatchTab" class="container visible">
+		<div id="stopwatchTab" class="container">
 			<div>
 				<div id="stopwatch" class="gridbox">
 					<h1 id="swMin">00</h1>
