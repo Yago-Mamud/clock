@@ -120,6 +120,14 @@ html {
 	.clock h1 {
 		font-size: 8rem;
 	}
+	select {
+		border: 2px solid #C3C3C3;
+		border-radius: 8px;
+		height: 4rem;
+	}
+	select:hover {
+		cursor: pointer;
+	}
 	/* timer */
 	.gridbox {
 		display: grid;

@@ -26,14 +26,21 @@ buttons.forEach((butt) => {
 
 // CLOCK HANDLER 
 const clockTime = document.getElementById("clockTime")
+const timezonesElement = document.getElementById("timezones")
+let timezones
 const loop = setInterval(() => {
+	if (timezonesElement.value === "") {
+		timezones = Intl.DateTimeFormat().resolvedOptions().timeZone
+	} else {
+		timezones = timezonesElement.value
+	}
 	const currentTime = new Date();
 	const formatDate = new Intl.DateTimeFormat('pt-Br', {
 		hour: "2-digit",
 		minute: "2-digit",
 		second: "2-digit",
 		hour12: false,
-		timeZone: "America/Sao_Paulo"
+		timeZone: timezones
 	}).format(currentTime);
 	clockTime.innerText = formatDate;
 },1000);
