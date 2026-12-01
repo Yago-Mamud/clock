@@ -16,9 +16,7 @@
 	<main> 
 		<!-- CLOCK -->
 		<div id="clockTab" class="container clock visible">
-			<h1 id="hour"></h1>
-			<h1 id="minute"></h1>
-			<h1 id="second"></h1>
+			<h1 id="clockTime">00:00:00</h1>
 		</div>
 		<!-- TIMER -->
 		<div id="timerTab" class="container">
@@ -32,23 +30,30 @@
 				<button class="timerAdd" value="60">1:00</button>
 				<button class="timerAdd" value="300">5:00</button>
 			</div>
-			<button id="timerStartButton">START</button>
+			<div class="buttonContainer">
+				<button id="timerStartButton">START</button>
+				<button id="timerResetButton">RESET</button>
+			</div>
 		</div>
 		<!-- STOPWATCH -->
 		<div id="stopwatchTab" class="container">
-			<div>
-				<div id="stopwatch" class="gridbox">
-					<h1 id="swMin">00</h1>
-					<h1 id="swSec">00</h1>
-					<h1 id="swMil">000</h1>
+			<div class="gridbox swContainer">
+				<div>
+					<div id="stopwatch">
+						<h1 id="swMin">00</h1>
+						<h1>:</h1>
+						<h1 id="swSec">00</h1>
+						<h1>:</h1>
+						<h1 id="swMil">000</h1>
+					</div>
+					<div class="swButtonContainer">
+						<button id="swStart">START</button>
+						<button id="swReset">RESET</button>
+						<button id="lap">LAP</button>
+					</div>
 				</div>
-				<div class="flexbox">
-					<button id="swStart">START</button>
-					<button id="swReset">RESET</button>
-					<button id="lap">LAP</button>
-				</div>
+				<div id="lapContainer"></div>
 			</div>
-			<div id="lapContainer"></div>
 		</div>
 	</main>
 <script src="scripts.js">

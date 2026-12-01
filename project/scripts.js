@@ -25,29 +25,18 @@ buttons.forEach((butt) => {
 });
 
 // CLOCK HANDLER 
-const hour = document.getElementById("hour");
-const minute = document.getElementById("minute");
-const second = document.getElementById("second");
-
-const loop = setInterval( function() {
+const clockTime = document.getElementById("clockTime")
+const loop = setInterval(() => {
 	const currentTime = new Date();
-	if (currentTime.getHours() < 10) {
-		hour.innerText = "0" + currentTime.getHours();
-	} else {
-		hour.innerText = currentTime.getHours();
-	}
-	if (currentTime.getMinutes() < 10) {
-		minute.innerText = "0" + currentTime.getMinutes();
-	} else {
-		minute.innerText = currentTime.getMinutes();
-	}
-	if (currentTime.getSeconds() < 10) {
-		second.innerText = "0" + currentTime.getSeconds();
-	} else {
-		second.innerText = currentTime.getSeconds();
-	}
-
-},1000)
+	const formatDate = new Intl.DateTimeFormat('pt-Br', {
+		hour: "2-digit",
+		minute: "2-digit",
+		second: "2-digit",
+		hour12: false,
+		timeZone: "America/Sao_Paulo"
+	}).format(currentTime);
+	clockTime.innerText = formatDate;
+},1000);
 
 //TIMER HANDLER
 const timerInput = document.querySelectorAll(".timerInput");
@@ -172,6 +161,15 @@ timeButtons.forEach((timeButt) => {
 		timerS.value = String(secondsToAdd).padStart(2,"0");
 	});
 })
+//timer reset
+const timerResetButton = document.getElementById("timerResetButton");
+timerResetButton.addEventListener("click", () => {
+	isTimerActive = !isTimerActive
+	timerStopper();
+	timerH.value = "00"
+	timerM.value = "00"
+	timerS.value = "00"
+});
 //STOPWATCH HANDLER
 //elements
 const swStart = document.getElementById("swStart");
@@ -208,7 +206,8 @@ swReset.addEventListener("click", () => {
 		clearInterval(stopwatchLoopHandler);
 		swStart.innerText = "START"
 	}
-	resetHelper()
+	resetHelper();
+	childrenRemoval();
 });
 function resetHelper() {
 	startTime = 0;
@@ -217,11 +216,18 @@ function resetHelper() {
 	swSec.innerText = "00"
 	swMil.innerText = "000"
 }
+function childrenRemoval() {
+	const lapsChild = document.querySelectorAll(".lapClass");
+	lapsChild.forEach ((lapRemoved) => {
+		lapContainer.removeChild(lapRemoved);
+	});
+}
 //lap handler
 const lap = document.getElementById("lap");
 const lapContainer = document.getElementById("lapContainer");
 lap.addEventListener("click", () => {
 	const newLap = document.createElement("h1");
+	newLap.classList.add("lapClass");
 	newLap.textContent = swMin.innerText + ":" + swSec.innerText + ":" + swMil.innerText
 	lapContainer.prepend(newLap);
 	lapContainer.scrollTop = 0;
