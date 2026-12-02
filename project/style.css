@@ -80,7 +80,7 @@ html {
 	}
 	header h1 {
 		font-family:'bold';
-		font-size: 2.5rem;
+		font-size: clamp(1.5rem, 3rem, 6rem);
 		transition: 0.1s;
 	}
 	header h1:hover {
@@ -118,7 +118,7 @@ html {
 		transition: 0.1s;
 	}
 	.clock h1 {
-		font-size: 8rem;
+		font-size: clamp(3rem, 8vw, 8rem);
 	}
 	select {
 		border: 2px solid #C3C3C3;
@@ -147,7 +147,7 @@ html {
 		text-align: center;
 		font-size: 6rem;
 		font-variant-numeric: tabular-nums;
-		width: 8rem;
+		width: clamp(4rem, 8vw, 8rem);
 		border: none;
 	}
 	#timerStartButton {
@@ -161,12 +161,12 @@ html {
 	}
 	/* stopwatch */
 	#swStart, #swReset, #lap {
-		font-size: 2rem;
+		font-size: clamp(1rem, 2vw, 2rem);
 		padding: 1rem;
 		width: 100%;
 	}
 	#stopwatch {
-		font-size: 2.5rem;
+		font-size: clamp(1rem, 2.5vh, 2.5rem);
 		gap: 0.5rem;
 		display: flex;
 		flex-direction: row;
@@ -207,63 +207,3 @@ html {
 		-webkit-text-stroke: 4px #111827;
 		paint-order: stroke fill;
 	}
-@media (max-width: 600px) { 
-	/* HEADER */
-		header {
-			padding: 1rem 1rem;
-			gap: 1.5rem;
-			justify-content: center;
-		}
-		header h1 {
-			font-size: 1.3rem;
-		}
-	/* CONTAINERS */
-		.container {
-			width: 100%;
-			height: 100%;
-			border: none;
-			border-radius: 0;
-		}
-		.clock h1 {
-			font-size: 3rem;
-		}
-	/* TIMER */
-		.timer {
-			border: none;
-			border-radius: 0;
-			margin: 0;
-			gap: 0.5rem;
-		}
-		.timerInput {
-			text-align: center;
-			font-size: 4rem;
-			font-variant-numeric: tabular-nums;
-			width: 100%;
-			border: none;
-		}	
-	/* STOPWATCH */
-		#swStart, #swReset, #lap {
-			font-size: 1rem;
-			padding: 0.5rem;
-			width: 100%;
-		}
-		#stopwatch {
-			font-size: 1rem;
-			gap: 0.5rem;
-			display: flex;
-			flex-direction: row;
-			width: 100%;
-		}
-		.swContainer {
-			grid-template-columns: 1fr;
-			grid-template-rows: repeat(2, 1fr);
-		}
-		#lapContainer {
-			display: flex;
-			flex-direction: column;
-			max-height: 9rem;
-			overflow: auto;
-			padding: 0.5rem;
-			gap: 0.5rem;
-		}
-}
